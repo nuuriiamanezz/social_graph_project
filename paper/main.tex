@@ -1,0 +1,175 @@
+% =====================================================================
+%  DTU 02805 Social Graphs and Interactions -- final project, Fall 2026
+%  Draft written into the PNAS Overleaf template (pnas-new class).
+%
+%  HOW TO USE IN OVERLEAF
+%   1. Open the PNAS template on Overleaf ("Template for preparing your
+%      research report submission to PNAS using Overleaf").
+%   2. Replace the contents of main.tex with this file.
+%   3. Upload refs.bib and the three figures from results/:
+%        network_closure.png, robustness.png, plot_similarity.png
+%   4. Search for "TODO" (shown in red in the PDF) for what is still open.
+%
+%  Every number below comes from the group's results/ folder (commit 9a19359)
+%  and results/similarity_checks.tsv. Re-check them if you rerun anything.
+% =====================================================================
+\documentclass[9pt,twocolumn,twoside]{pnas-new}
+\templatetype{pnasresearcharticle}
+
+\usepackage{xcolor}
+\usepackage{booktabs}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{Hollywood's closed club is a franchise club: collaboration and plot similarity in 2,000 US films, 1980--2024}
+
+\author[a]{Nuria M\'a\~nez Molina}
+\author[a]{Nour Marak}
+\author[a]{Marah Osama Marak}
+\affil[a]{DTU Compute, Technical University of Denmark, 2800 Kongens Lyngby, Denmark}
+
+\leadauthor{M\'a\~nez Molina}
+
+\significancestatement{Many film-goers feel that Hollywood keeps hiring the same people to retell the same stories. We test this feeling with the cast-and-crew network and the plot summaries of the 2,000 most-voted US films since 1980, comparing each measurement with what random casting would produce. The industry has become more closed: people work together again twice as often in the 2000s and 2010s as in the 1980s and 1990s. But the closing happens inside franchises. Outside them, repeat collaboration has not grown, and the rise in plot similarity largely disappears in word-based measures. The finding separates two explanations that are usually blended together: a general narrowing of who gets hired, and the business logic of sequels.}
+
+\authorcontributions{\todo{Name who did what, specifically. For example: N.M.M.\ built the data pipeline and the network analysis (Act I) and the robustness checks; N.M.\ \ldots; M.O.M.\ \ldots; all three hand-labelled the film pairs; N.M.\ wrote the Introduction and Discussion; \ldots}}
+\authordeclaration{The authors declare no competing interest.}
+\correspondingauthor{\textsuperscript{1}To whom correspondence should be addressed. E-mail: \todo{email}}
+
+\keywords{collaboration networks $|$ film industry $|$ null models $|$ text similarity $|$ franchises}
+
+\begin{abstract}
+Is Hollywood becoming a closed club, and are its stories becoming more alike? We built one collaboration network per decade from the 400 most-voted US films of each decade from 1980 to 2024 (2,000 films, 4,110 directors and top-billed actors) and compared each with a null model that shuffles people across films while keeping every film's cast size and every person's number of films. The network is more closed than chance in every decade, and repeat collaboration rose from 3.2\% of ties in the 1980s to 6.1\% in the 2010s, about 14 times the null. Excluding franchise films removes this rise: repeat collaboration outside franchises stays between 1.0\% and 1.9\% in every decade. Plot summaries became 17\% more similar by the 2010s on a word-based measure, but only 3\% after excluding franchise films. Films that share people have more similar plots in every decade. Outside franchises this holds in all decades on keyword overlap but only in three of five on word overlap. \todo{one sentence on the hand-labelled check once it is done.} Hollywood's closed club is, for the most part, a franchise club.
+\end{abstract}
+
+\dates{This manuscript was compiled on \today}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{firststyle}
+\ifthenelse{\boolean{shortarticle}}{\ifthenelse{\boolean{singlecolumn}}{\abscontentformatted}{\abscontent}}{}
+
+% ---------------------------------------------------------------------
+\dropcap{T}he complaint that ``Hollywood only makes sequels now'' contains two claims. The first is about people: that the same directors and actors keep working together, so that the industry behaves like a closed club. The second is about stories: that the films this club produces increasingly tell the same story. Both claims are usually made together, and the second is often presented as a consequence of the first. Neither is usually tested against what one would expect by chance.
+
+Collaboration networks are one of the oldest applications of network science. The film-actor network was one of the first examples of a small world \cite{watts1998collective} and of a heavy-tailed degree distribution \cite{barabasi1999emergence}, and co-authorship networks showed that collaborators of collaborators tend to collaborate \cite{newman2001structure}. Closer to our question, the share of repeat collaborations in a creative team predicts its success. Guimer\`a et al.\ found that teams mixing newcomers with incumbents, rather than repeating the same group, did best in Broadway musicals and scientific fields \cite{guimera2005team}. Uzzi and Spiro found that Broadway's creative output peaked at intermediate levels of network closure \cite{uzzi2005collaboration}. On the story side, Sreenivasan measured novelty in film through crowd-sourced plot keywords \cite{sreenivasan2013quantitative}. The economics of film has long explained sequels as a way to reduce risk for studios \cite{ravid1999information}. These lines of work have rarely been joined: the network of who makes a film and the text of what the film is about are studied separately.
+
+We join them. Using the cast and crew records of IMDb and the plot summaries of TMDB, we ask whether Hollywood's collaboration network has become more closed since 1980, whether its plots have become more alike, and whether films made by the same people tell more similar stories. Throughout, we compare every measurement with a null model, and we separate franchise films from the rest. The answer, previewed in our title, is that the industry has become more closed, but that the closing, and much of the link between who works together and what they make, is concentrated in franchises.
+
+% ---------------------------------------------------------------------
+\section*{Results}
+
+\subsection*{The network is more closed than chance, and repeat ties doubled}
+For each decade we built a network whose nodes are the director(s) and top four billed actors of each film, linked when they worked on a film together (Materials and Methods). Each decade contains exactly 400 films, so the five networks are directly comparable. Each film adds a small clique of about five people to the network, which makes ordinary clustering high by construction. We therefore compare every measure with a bipartite null model in which people are shuffled across films, while each person keeps their number of films and each film keeps its cast size \cite{latapy2008basic,opsahl2013triadic}.
+
+On every measure and in every decade, the observed network is more closed than the null (Fig.~\ref{fig:closure}). The clearest signal is repeat collaboration: the share of ties between people who made two or more films together. It was 3.2\% in the 1980s and 2.9\% in the 1990s, then 5.8\% in the 2000s and 6.1\% in the 2010s, against 0.25--0.45\% under the null. Over the same period, the 400 films of each decade were made by fewer people (1,233 in the 1980s, 1,058 in the 2010s), the largest connected group grew from 86\% to 95\% of all people, and the share of credits held by people already active in the previous decade rose from 41\% (1990s) to 52\% (2010s). Community structure is also stronger than chance, by 0.07 in modularity in the 1980s and 0.09 in the 2010s.
+
+The closing is not a story about stars. The 5\% most active people hold a flat 18--19\% of all credits in every decade (Fig.~\ref{fig:closure}, right). It is the wider middle of the industry that works together more often, not a few hubs taking over.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{network_closure.png}
+\caption{\textbf{Hollywood's collaboration network is more closed than random casting, most of all in the 2000s and 2010s.} One network per decade: the director(s) and top four actors of the 400 most-voted US films, linked when they shared a film. Blue: observed. Grey: bipartite null (people shuffled across films, every person keeps their number of films and every film its cast size), mean $\pm$ 2 s.d.\ over 50 runs. Left to right: average clustering, share of ties that repeat on two or more films, Louvain modularity, and the share of credits held by people from the previous decade (blue), by the 5\% most active people (orange), and the share of films in a franchise (green). The 2020s contain only 2020--2024 and are shown for completeness (see text).}
+\label{fig:closure}
+\end{figure*}
+
+\subsection*{The closing happens inside franchises}
+We repeated the analysis under six different sampling choices (Fig.~\ref{fig:robust}): 200 or 300 films per decade instead of 400, the top three actors instead of four, all films with at least 25,000 votes, 150 films per five-year window, and 200 films per decade after leaving out every film that belongs to a franchise (a TMDB ``collection'').
+
+The rise in repeat collaboration from the 1990s to the 2000s survives every choice but one. With 150 films per five-year window, the four windows from 1980 to 1999 have 1.8--2.5\% repeat ties and the four from 2000 to 2019 have 3.6--5.3\%. The exception is the sample without franchise films. There, repeat collaboration is 1.0\%, 1.9\%, 1.4\% and 1.5\% from the 1980s to the 2010s, with no upward trend, and the excess clustering and modularity over the null shrink to between a tenth and a half of their values in a sample of the same size. The rest of Hollywood is still more closed than random casting, about four to six times the null in repeat ties, but it has not become more closed. The share of franchise films itself rose from 37\% in the 1990s to 47\% in the 2010s (Fig.~\ref{fig:closure}, right). The closed club of the 2000s and 2010s is, to a large extent, the people who make franchises.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{robustness.png}
+\caption{\textbf{The rise in closure survives every sampling choice except removing franchise films.} The four Act I measures under seven samples; thick blue is the main sample of Fig.~\ref{fig:closure}. Clustering and modularity are shown as the excess over the bipartite null (20 runs). Red: 200 films per decade drawn after removing all films in a TMDB collection. Orange: 150 films per five-year window, so every window has the same length; compare this line only with itself, since shorter windows give fewer chances to repeat. Each point is plotted at the middle of its period.}
+\label{fig:robust}
+\end{figure*}
+
+\paragraph*{The 2020s.} All measures drop in 2020--2024: repeat ties fall to 2.5\%, and the network splits into 60 communities instead of 31--36. We show this period but do not read it as Hollywood reopening, for two reasons. First, it covers five years instead of ten, so a pair has less time to make a second film together. Second, its 400 films are drawn from five years of releases, about 80 per year instead of 40, so the sample reaches further down in popularity: the least-voted film in the 2020s sample has 54,000 votes, against 222,000 in the 2010s. Less popular films have more one-off casts, which shows up as more people per decade (1,388 against about 1,100). The five-year windows remove both differences, but the drop remains: 0.9\% repeat ties in 2020--2024, against 3.6\% in 2015--2019. This period also has the lowest share of franchise films (35\%), which, given the result above, would by itself lower repeat collaboration. Disruption from the pandemic is another candidate we cannot separate with our data. \todo{Agree as a group on how strongly to state this.}
+
+\subsection*{Plots converged mainly through franchises}
+For the text half we used the TMDB plot overview of each film (median 43 words), with the names of characters removed so that, for example, every Iron Man film does not look alike because of the words ``Tony Stark'' (Materials and Methods). The similarity of two films is the cosine similarity of their TF-IDF vectors.
+
+The average similarity between two films of the same decade is flat from the 1980s to the 2000s and then rises by 17\% in the 2010s (95\% bootstrap interval of the 2010s value, 9\% to 26\% above the 1980s; Fig.~\ref{fig:plots}, left). The 2020s are 12\% above the 1980s. After leaving out franchise films, the rise is only 3\% (2010s) and 4\% (2020s). On this measure, the convergence of Hollywood's stories comes from franchises.
+
+A second, independent measure gives a stronger result. Using the overlap of the TMDB keyword lists, which are written by TMDB editors rather than taken from the summaries, the average similarity rises by 84\% from the 1980s to the 2010s, and by 43\% without franchise films. The two measures disagree on whether stories outside franchises have converged, and the hand-labelled sample below is our way of choosing between them. \todo{Embedding results (\texttt{15\_similarity\_checks.py methods --emb}): add whether they side with TF-IDF or keywords.}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{plot_similarity.png}
+\caption{\textbf{Plots became more similar in the 2010s, mostly through franchises, and films that share people tell more similar stories.} Left: mean TF-IDF cosine similarity between plot overviews of films in the same decade, relative to the 1980s, for all films (blue) and without franchise films (orange). Right: the similarity gap, i.e.\ the mean similarity of film pairs that share at least one person minus that of pairs sharing nobody. Error bars: 95\% bootstrap over films (200 resamples). Shaded: null in which plots are shuffled across films while the network is fixed, mean $\pm$ 2 s.d.\ (200 runs). Character names were removed before computing similarity.}
+\label{fig:plots}
+\end{figure*}
+
+\subsection*{The same people tell more similar stories, partly through sequels}
+Films that share at least one person have more similar plots than films that share nobody, in every decade (Fig.~\ref{fig:plots}, right). The gap is 1.4 to 1.8 times the similarity of unconnected pairs, and 7 to 12 standard deviations above a null in which plots are shuffled across films while the network stays fixed. The obvious explanation is sequels: two films in the same franchise share both their cast and their plot. Table~\ref{tab:gap} therefore repeats the test after removing pairs of films from the same franchise.
+
+\begin{table}[b]
+\centering
+\caption{\textbf{Similarity of films that share a person, relative to films that share nobody, without pairs from the same franchise.} A ratio of 1 means no difference; $p$ from 200 shuffles of plots across films (smallest possible value 0.005).}
+\label{tab:gap}
+\begin{tabular}{lcccc}
+ & \multicolumn{2}{c}{Word overlap (TF-IDF)} & \multicolumn{2}{c}{Keywords (Jaccard)} \\
+Decade & ratio & $p$ & ratio & $p$ \\
+\midrule
+1980s & 1.48 & 0.005 & 1.53 & 0.005 \\
+1990s & 1.33 & 0.005 & 1.60 & 0.005 \\
+2000s & 1.02 & 0.40 & 1.41 & 0.005 \\
+2010s & 1.09 & 0.04 & 1.37 & 0.005 \\
+2020s & 1.37 & 0.005 & 1.62 & 0.005 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With word overlap, the effect remains in the 1980s, 1990s and 2020s, but almost disappears in the 2000s and 2010s, exactly the decades in which franchises dominate the network. With keywords, it remains in every decade at 1.4 to 1.6 times. Both measures agree that people who work together tell more similar stories in the 1980s, 1990s and 2020s, outside franchises. For the franchise decades, the answer depends on the measure. \todo{After the hand check: state which measure agreed better with our labels, and what that means for the 2000s and 2010s.}
+
+\paragraph*{Hand-labelled check.} Each of us labelled the same 60 film pairs, drawn from the same decade and never from the same franchise, on a three-point scale (0 = different stories, 1 = some shared plot elements, 2 = very similar), without seeing any scores. \todo{Agreement between labellers: weighted $\kappa$ = \ldots. Spearman correlation of the mean label with TF-IDF: $\rho$ = \ldots; with keywords: $\rho$ = \ldots; with embeddings: $\rho$ = \ldots.}
+
+\subsection*{Audiences do not reward or punish closed circles}
+Finally, we asked whether films made inside tight circles are rated differently on IMDb. Films whose people had already worked together on an earlier film in our sample rate 0.08--0.21 points lower than other films in every decade, but with decade, the eight most common genres and franchise membership controlled, the effect is not significant (coefficient $-0.03$, 95\% CI $-0.23$ to $0.18$; permutation $p = 0.80$, 1,000 within-decade shuffles of ratings). Films whose people come from more communities do not rate higher either ($+0.03$ per community, $p = 0.11$), and directors who bridge communities do not make better-rated films (Spearman $\rho = 0.04$, $p = 0.51$, 440 directors with two or more films in a decade). Only franchise membership matters: compared with other films with the same number of votes, franchise films rate 0.20 points lower ($p < 0.001$).
+
+% ---------------------------------------------------------------------
+\section*{Discussion}
+Hollywood has become more of a closed club since 1980. The same people work together again about twice as often in the 2000s and 2010s as in the 1980s and 1990s, far more than random casting would give, and this holds under every sampling choice we tried but one. The exception is the main finding: without franchise films, repeat collaboration is above chance but has not grown. The closing of the network and the rise of the franchise are, in our data, largely the same phenomenon.
+
+The text tells a similar but less settled story. On word overlap, plots became more alike in the 2010s only because of franchise films, and the extra similarity of films made by the same people disappears outside franchises in the 2000s and 2010s. On keyword overlap, both effects survive without franchises. We therefore cannot say from these two measures alone whether non-franchise Hollywood also converged. \todo{Update this paragraph with the hand check and embeddings.} What both measures agree on is that films that share people tell more similar stories than chance in every decade. This is consistent with directors and actors being cast for a type of story, but our data cannot separate whether the people bring the story or the story selects the people.
+
+Our results mirror the arguments of Guimer\`a et al.\ \cite{guimera2005team} and Uzzi and Spiro \cite{uzzi2005collaboration} that the balance between repeat and new collaborators matters for creative work. However, we find no relation between closure and audience ratings once franchise and genre are controlled. Ratings are a crude measure of quality, and our sample only contains films that were popular enough to be among the most voted, so a penalty for closed circles may simply not show up among successful films.
+
+Several limitations follow from our choices. Our sample is the most-voted films of each period, which favours films that are still watched today. This is also why we fixed the number of films per decade rather than using a vote threshold, under which the 1980s would be represented only by their survivors. Our nodes are directors and actors. Writers and producers, who arguably shape a plot more than actors do, are not included. The plot summaries are short (median 43 words) and written for TMDB rather than taken from the films. Similarity between them measures shared vocabulary or shared keywords, not shared stories, which is why we check them against a hand-labelled sample. ``Hollywood'' is defined as TMDB origin country US, which includes co-productions. Finally, the 2020s are incomplete, and the drop in closure there survives equal windows, so we leave it as an open question rather than a trend.
+
+% ---------------------------------------------------------------------
+\section*{Materials and Methods}
+
+\subsection*{Data}
+Films, ratings and credits come from the IMDb non-commercial datasets (\texttt{title.basics}, \texttt{title.ratings}, \texttt{title.principals}, \texttt{name.basics}), downloaded on 4 November 2026. We kept feature films (\texttt{titleType} = movie) released 1980--2024 with at least 10,000 votes, and fetched for each film its plot overview, keywords, origin country, production countries and franchise (TMDB ``collection'') from the TMDB API on 11 November 2026, matching by IMDb ID. We kept films whose TMDB origin country includes the US and that have a plot overview. From these, we took the 400 films with the most IMDb votes in each decade, giving 2,000 films. Older films collect fewer votes, so a single vote threshold would over-represent recent decades. All 2,000 films have at least 25,000 votes. For each film we kept its director(s) and its first four actors or actresses in IMDb's billing order, giving 9,771 credits by 4,110 people (4.9 people per film on average).
+
+\subsection*{Networks and measures}
+For each decade, people are linked when they appear in the same film, with the weight of a link equal to the number of films they share. We report the average clustering coefficient; the share of links with weight two or more (repeat ties); Louvain modularity on the weighted network \cite{blondel2008fast,fortunato2010community}, and the number of communities with at least five people; the share of all credits held by the 5\% most active people (hub share); the share of the largest connected component; and the share of credits held by people who also appear in the previous decade (returning people). We used NetworkX \cite{hagberg2008exploring}.
+
+\subsection*{Null model}
+Every film creates a clique of about five people in the projected network, so a degree-preserving rewiring of the projection \cite{maslov2002specificity} would destroy those cliques and make any real film network look highly clustered. Instead, we shuffle the bipartite film--person network: the list of credits is permuted across films, so that each person keeps their number of films and each film its cast size, and repeated draws of a person in the same film are swapped out \cite{latapy2008basic,opsahl2013triadic}. We report the mean and standard deviation over 50 shuffles (20 in the robustness checks), and the excess of the observed value over the null mean.
+
+\subsection*{Robustness}
+We repeated all network measures for 200 and 300 films per decade, for the top three instead of four actors, for all films with at least 25,000 votes (unequal decade sizes, 416 to 1,686 films), for 150 films per five-year window (the 1980--1984 pool contains 151), and for 200 films per decade after removing every film in a TMDB collection.
+
+\subsection*{Plot similarity}
+Character names were removed from the overviews by finding PERSON entities with spaCy (\texttt{en\_core\_web\_sm}) \cite{honnibal2020spacy} and deleting every word of those names everywhere in that overview, since later mentions often use only the first name. This changed 1,265 of the 2,000 overviews. We then computed TF-IDF vectors \cite{salton1988term} (English stop words removed, words in at least two films, fitted once on all films so every decade uses the same weights) and the cosine similarity between all pairs of films in a decade. As a second measure, we computed the Jaccard overlap of the TMDB keyword lists (median 16 keywords per film). \todo{Third measure: sentence embeddings (all-MiniLM-L6-v2 \cite{reimers2019sentence}) of the same name-free overviews, cosine similarity.}
+
+The similarity gap of a decade is the mean similarity of pairs of films that share at least one person minus that of pairs sharing nobody. We also report it without pairs of films from the same TMDB collection. Uncertainty comes from 200 bootstrap resamples of films (pairs of a film with its own copy removed). The null shuffles the plots across films 200 times while the network stays fixed. We report $z$-scores and one-sided permutation $p$-values.
+
+\subsection*{Hand-labelled validation}
+We drew 60 pairs of films from the same decade, never from the same franchise and never with an empty overview, stratified by TF-IDF similarity (20 pairs from the top 2\%, 20 from the 50th to 98th percentile, and 20 from the bottom half), so that the sample contains similar pairs. Each author labelled all 60 pairs independently from the original overviews, without seeing any scores, as 0 (different stories), 1 (some shared plot elements) or 2 (very similar stories). We report agreement between labellers as quadratic-weighted Cohen's $\kappa$ \cite{cohen1968weighted}, and the agreement of each measure with the mean label as Spearman's $\rho$.
+
+\subsection*{Ratings}
+For each film, \emph{prior ties} is the share of pairs of its people who had already worked together on an earlier film (by year) in the sample, and \emph{communities} is the number of the decade's Louvain communities its people come from. We fitted ordinary least squares models of the IMDb rating on prior ties, communities, franchise membership, decade and the eight most common genres, with and without $\log_{10}$ votes and for non-franchise films only. Permutation $p$-values come from 1,000 shuffles of ratings across films within each decade. Director brokerage is the betweenness of each director in their decade's network, compared with the mean rating of their films that decade, for directors with at least two films in the decade (a director with one film has betweenness zero by construction).
+
+\subsection*{Data and code}
+All code and the processed data are available at \url{https://github.com/nuuriiamanezz/social_graph_project}. The IMDb data are for personal and non-commercial use. This work uses the TMDB API but is not endorsed or certified by TMDB.
+
+\acknow{We thank Sune Lehmann, Lasse and the teaching assistants of DTU 02805 for feedback on the project.}
+\showacknow{}
+
+\bibliography{refs}
+
+\end{document}
