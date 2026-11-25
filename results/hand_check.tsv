@@ -1,0 +1,11 @@
+check	what	value	exact	p
+agreement	Nour vs Nuria	0.44517833553500663	0.8166666666666667	
+agreement	Nour vs Marah	0.3207547169811321	0.75	
+agreement	Nuria vs Marah	0.38983050847457623	0.7	
+agreement	mean weighted kappa	0.3852545203302384	0.7555555555555555	
+measure vs humans	tfidf: Spearman rho with mean label	0.2641670092536666		0.04139307767230974
+measure vs humans	tfidf: AUC, majority-similar vs not (9 vs 51)	0.6143790849673202		
+measure vs humans	keywords: Spearman rho with mean label	0.23710019670084295		0.0681457672951439
+measure vs humans	keywords: AUC, majority-similar vs not (9 vs 51)	0.6873638344226579		
+measure vs humans	embedding: Spearman rho with mean label	0.21550618426833495		0.09819197638101744
+measure vs humans	embedding: AUC, majority-similar vs not (9 vs 51)	0.673202614379085		
