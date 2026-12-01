@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=10">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
 </head>
 <body>
@@ -20,6 +20,7 @@
     <li><a href="#data">Data</a></li>
     <li><a href="#methods">Methods</a></li>
     <li><a href="#results">Results</a></li>
+    <li><a href="#explorer">Explore</a></li>
     <li><a href="#schedule">Schedule</a></li>
     <li><a href="https://github.com/nuuriiamanezz/social_graph_project">GitHub</a></li>
   </ul>
@@ -32,6 +33,12 @@
     <h1>Hollywood:<br>A Closed Club?</h1>
   </div>
   <p class="tagline">Forty years of who works with whom, what the stories are about, and whether audiences notice.</p>
+  <p class="verdict-line">Our answer: <b>Hollywood’s closed club is a franchise club.</b></p>
+  <div class="cta">
+    <a class="btn" href="#explorer">Explore the network</a>
+    <a class="btn ghost" href="#results">Read the results</a>
+    <a class="btn ghost" href="https://github.com/nuuriiamanezz/social_graph_project">Code &amp; paper</a>
+  </div>
   <p class="meta">DTU 02805 Social Graphs &amp; Interactions · Final project · Fall 2026</p>
 </div></header>
 
@@ -86,12 +93,12 @@
       <div class="act">ACT II</div>
       <h3>The stories converge</h3>
       <ul>
-        <li>TF-IDF on TMDB plot overviews, character names removed</li>
+        <li>TF-IDF, sentence embeddings and keyword overlap on TMDB plot overviews, character names removed</li>
         <li>Average plot similarity per decade and per community</li>
         <li>Top words that characterize each community</li>
         <li>Sentiment of plots over time</li>
       </ul>
-      <div class="what">Check: bootstrap over films; plots shuffled across films with the network fixed; hand-labelled sample of film pairs against the cosine score.</div>
+      <div class="what">Check: bootstrap over films; plots shuffled across films with the network fixed; two more measures (sentence embeddings, TMDB keywords); 60 film pairs labelled blind by all three of us.</div>
     </div>
     <div class="card">
       <div class="act">ACT III</div>
@@ -108,12 +115,12 @@
 
 <section id="results"><div class="wrap">
   <div class="label">THE REVIEWS</div>
-  <h2>Results so far</h2>
+  <h2>Results</h2>
   <div class="verdict">
-    <div class="card"><div class="act">ACT I</div><h3>The club is closing</h3><div class="score">★★★★☆</div>
-      <p>Repeat collaborations doubled and more work goes to returning people, well beyond random casting.</p></div>
-    <div class="card"><div class="act">ACT II</div><h3>Same stories, via sequels</h3><div class="score">★★☆☆☆</div>
-      <p>Plots grow more alike only because of franchises; outside them, barely any change.</p></div>
+    <div class="card"><div class="act">ACT I</div><h3>The club closed, through franchises</h3><div class="score">★★★★☆</div>
+      <p>Repeat collaborations doubled, far beyond random casting, but outside franchise films they stayed flat at 1–2%.</p></div>
+    <div class="card"><div class="act">ACT II</div><h3>Same plot language, via sequels</h3><div class="score">★★☆☆☆</div>
+      <p>Plots grow more alike only because of franchises; outside them, no change on two of three measures.</p></div>
     <div class="card"><div class="act">ACT III</div><h3>Audiences barely notice</h3><div class="score">★☆☆☆☆</div>
       <p>Tight-circle films rate a little lower, but the gap vanishes once genre and franchise are controlled.</p></div>
   </div>
@@ -121,13 +128,15 @@
   <!-- ACT I -->
   <div class="act-block">
     <div class="act">ACT I</div>
-    <h3>The network closes</h3>
+    <h3>The network closes, inside franchises</h3>
     <ul class="finding">
       <li><b>Fewer people, same number of films.</b> The 400 films of the 1980s involve 1,233 people; the 2010s only 1,058. The largest connected group grows from 86% to 95% of people.</li>
       <li><b>Repeat collaborations doubled:</b> 3.2% of ties in the 1980s were people working together on 2+ films, 6.1% in the 2010s. Random casting gives about 0.4%.</li>
       <li><b>Clustering beyond chance grows</b> every decade: z-score against the null rises from 11 (1980s) to 61 (2010s).</li>
       <li><b>Returning people take more of the work:</b> credits held by people from the previous decade rise from 42% to 52%.</li>
       <li class="no"><b>Not more hub-dominated:</b> the top 5% of people hold a flat 18–19% of credits. It is the wider middle of the industry that closes up, not a few stars taking over.</li>
+      <li class="no"><b>Without franchise films, no closing:</b> repeat collaboration stays at 1.0–1.9% in every decade, still above chance but with no upward trend. Franchise films rose from 37% (1990s) to 47% (2010s) of the sample.</li>
+      <li><b>It holds up:</b> the rise survives 200, 300 or 400 films per decade, three instead of four actors, and equal five-year windows (figure below).</li>
     </ul>
 
     <div class="explorer" id="explorer">
@@ -137,35 +146,56 @@
         <datalist id="ex-names"></datalist>
         <label><input type="checkbox" id="ex-repeat"> Only repeat ties</label>
       </div>
+      <div class="ex-body">
       <div class="ex-stage">
         <div class="ex-info"></div>
         <div class="ex-tip"></div>
         <noscript><img class="fallback" src="assets/img/network_maps.png" alt="1980s vs 2010s collaboration networks"></noscript>
       </div>
-      <div class="ex-legend"></div>
-      <div class="ex-help">Largest connected group of each decade. Colour = Louvain community, named after its most-credited member; gold lines = pairs who made 2+ films together. Hover a person for their films, click to see their collaborators (the selection carries over when you switch decade), scroll to zoom, drag to pan.</div>
+      <aside class="ex-side">
+        <div class="k">COLOUR KEY</div>
+        <p class="lead">Each colour is a <b>community</b>: a group of people who mostly work with each other (Louvain). Named after the two genres most typical of its films, compared with the rest of the decade.</p>
+        <div class="ex-legend"></div>
+        <div class="k" style="margin-top:14px">LINES &amp; DOTS</div>
+        <ul class="ex-key">
+          <li><i class="ln gold"></i>made 2+ films together (repeat tie)</li>
+          <li><i class="ln"></i>made one film together</li>
+          <li><i class="dt"></i><i class="dt big"></i>bigger dot = more collaborators</li>
+          <li><i class="dt ring"></i>selected person</li>
+        </ul>
+      </aside>
+      </div>
+      <div class="ex-help">Largest connected group of each decade, laid out so each big community has its own area. Hover a person for their films, click for their card (films, who they worked with again, their career across decades) and collaborators (the selection carries over when you switch decade). Click a community in the map or the key for how closed it is. Scroll to zoom, drag to pan.</div>
     </div>
 
-    <figure class="fig"><img src="assets/img/network_closure.png" alt="Act I: clustering, repeat ties, modularity and who gets the work, per decade, against the null" loading="lazy">
-      <figcaption>Observed network (blue) against the bipartite-shuffle null (grey, mean ± 2 sd over 50 runs).</figcaption></figure>
-    <figure class="fig"><img src="assets/img/clustering.png" alt="Degree distribution and tie strength per decade" loading="lazy">
-      <figcaption>Left: collaborators per person. Right: in the 2000s and 2010s, pairs are about twice as likely to make a second film together.</figcaption></figure>
-    <p class="caveat">The 2020s look more open on every measure, but they cover only 2020–2024: fewer years to work together again, and recent films have fewer votes. We do not read this as Hollywood reopening.</p>
+    <figure class="fig live"><div class="chart" data-chart="closure" data-fallback="assets/img/network_closure.png"><noscript><img src="assets/img/network_closure.png" alt="Act I figure"></noscript></div>
+      <figcaption>Hover a decade to compare it across all four panels. The faint vertical line in each panel is the gap between the observed network and random casting. <a href="assets/img/network_closure.png">Static figure (PNG)</a></figcaption></figure>
+    <figure class="fig live"><div class="chart" data-chart="dists" data-fallback="assets/img/clustering.png"><noscript><img src="assets/img/clustering.png" alt="Degree and tie-strength distributions"></noscript></div>
+      <figcaption>Left: collaborators per person. Right: in the 2000s and 2010s, pairs are about twice as likely to make a second film together. <a href="assets/img/clustering.png">Static figure (PNG)</a></figcaption></figure>
+    <figure class="fig"><img src="assets/img/robustness.png" alt="Robustness: repeat ties, clustering, modularity and returning people under seven different samples" loading="lazy">
+      <figcaption>Robustness: the same measures under seven samples. The rise survives every sample with a fixed number of films per period, is weaker with all films ≥ 25,000 votes, and disappears without franchise films (red).</figcaption></figure>
+    <p class="caveat">The 2020s look more open on every measure. Part of this is the shorter period (2020–2024) and a sample reaching further down in popularity, but the drop remains in equal five-year windows (0.9% repeat ties against 3.6% in 2015–2019). The period also has the fewest franchise films (35%), and the pandemic may play a role. We leave it as an open question.</p>
   </div>
 
   <!-- ACT II -->
   <div class="act-block">
     <div class="act">ACT II</div>
-    <h3>The stories converge?</h3>
+    <h3>The stories converge? Only through franchises</h3>
     <ul class="finding">
-      <li><b>Plots in the 2010s are about 17% more alike</b> than in the 1980s (TF-IDF cosine on plot overviews, character names removed).</li>
-      <li class="no"><b>Without franchise films the rise is only about 3%:</b> the convergence comes from sequels and franchises.</li>
-      <li><b>Films that share a person have more similar plots</b>, far beyond the shuffled-plots null (z = 7–12 in every decade).</li>
-      <li class="no"><b>In the 2000s and 2010s that gap almost disappears</b> once pairs from the same franchise are left out: "the same people tell the same stories" there mostly means sequels.</li>
+      <li><b>Plots in the 2010s are about 17% more alike</b> than in the 1980s on word overlap (TF-IDF, character names removed).</li>
+      <li class="no"><b>Without franchise films they did not converge:</b> +3% on word overlap and −2.5% on sentence embeddings. Keyword overlap rises more, but mostly through production tags rather than plot (below).</li>
+      <li><b>Films that share a person have more similar plot summaries</b>, far beyond the shuffled-plots null in every decade, and still outside franchises: in all five decades on keywords and embeddings, in four on word overlap (none in the 2000s, weak in the 2010s).</li>
+      <li class="no"><b>Our own judgement agrees only roughly.</b> We each labelled the same 60 film pairs blind (0 = different, 1 = some shared plot, 2 = same story). We agreed moderately (weighted κ = 0.39), and all three measures track our labels about equally weakly, so we only trust results the measures agree on.</li>
     </ul>
-    <figure class="fig"><img src="assets/img/plot_similarity.png" alt="Act II: plot similarity per decade, and the similarity gap for films sharing people" loading="lazy">
-      <figcaption>Error bars: 95% bootstrap over films. Shaded: plots shuffled across films, mean ± 2 sd.</figcaption></figure>
-    <p class="caveat">Still to come: sentence-embedding version as a second method, similarity and top words per community, and a hand-labelled sample of film pairs.</p>
+    <table class="src">
+      <tr><th>Measure</th><th>Plots more alike, 1980s → 2010s<br><small>all films / no franchise films</small></th><th>Same people, more similar plots<br><small>decades with p &lt; 0.05, no same-franchise pairs</small></th><th>Agreement with our labels<br><small>Spearman ρ, 60 pairs</small></th></tr>
+      <tr><td>Word overlap (TF-IDF)</td><td>+17% / +3%</td><td>4 of 5</td><td>0.26 <small>(p = 0.04)</small></td></tr>
+      <tr><td>Sentence embeddings</td><td>+3% / −2.5%</td><td>5 of 5</td><td>0.22 <small>(p = 0.10)</small></td></tr>
+      <tr><td>TMDB keywords</td><td>+85% / +43%<br><small>without production tags: +5% / +17%</small></td><td>5 of 5</td><td>0.24 <small>(p = 0.07)</small></td></tr>
+    </table>
+    <figure class="fig live"><div class="chart" data-chart="plots" data-fallback="assets/img/plot_similarity.png"><noscript><img src="assets/img/plot_similarity.png" alt="Act II figure"></noscript></div>
+      <figcaption>Word-overlap measure. Gold band and error bars: 95% bootstrap over films. Grey band: plots shuffled across films, mean ± 2 sd. Switch to "Leave out same-franchise pairs" to see how much of the gap is sequels. <a href="assets/img/plot_similarity.png">Static figure (PNG)</a></figcaption></figure>
+    <p class="caveat">TMDB keywords also tag how a film is made, not only what it is about. Tags such as <i>duringcreditsstinger</i> (on 19% of 2010s films against 3% in the 1980s), <i>sequel</i> and <i>based on comic</i> make blockbusters look alike. Leaving out 38 such production tags shrinks the keyword rise from +85% to +5% (+17% without franchise films, mostly a step from the 1980s to the 1990s). The number of keywords per film does not change over time (median 14–17).</p>
   </div>
 
   <!-- ACT III -->
@@ -173,22 +203,39 @@
     <div class="act">ACT III</div>
     <h3>Do audiences notice?</h3>
     <ul class="finding">
-      <li><b>Tight-circle films rate 0.1–0.25 points lower</b> than other films in every decade (people who had already worked together on an earlier film).</li>
+      <li><b>Films made by people who had worked together before rate 0.04–0.14 points lower</b> than other films in every decade.</li>
       <li class="no"><b>With decade, genre and franchise controlled, the gap is not significant</b> (permutation p = 0.80). Bridge films spanning more communities: +0.03 per community, p = 0.11.</li>
-      <li><b>Franchise films rate about 0.2 points lower</b> than other films with the same number of votes (p &lt; 0.001).</li>
+      <li><b>Franchise films rate like other films overall, but lower for how popular they are:</b> 0.2 points below films with the same number of votes (p &lt; 0.001).</li>
       <li class="no"><b>Directors who broker between groups do not make better-rated films:</b> among directors with 2+ films in a decade, betweenness vs. rating ρ = 0.04 (p = 0.51).</li>
     </ul>
-    <figure class="fig"><img src="assets/img/ratings.png" alt="Act III: ratings by film type, model coefficients, and director betweenness vs ratings" loading="lazy">
-      <figcaption>Middle: coefficients with 95% CI; shaded = ratings shuffled within decade, ± 2 sd (1000 runs).</figcaption></figure>
+    <figure class="fig live"><div class="chart" data-chart="ratings" data-fallback="assets/img/ratings.png"><noscript><img src="assets/img/ratings.png" alt="Act III figure"></noscript></div>
+      <figcaption>Left: mean rating with 95% bootstrap CI. Middle: model coefficients with 95% CI; grey = ratings shuffled within decade, ± 2 sd (1000 runs). Right: one dot per director, size = number of films. <a href="assets/img/ratings.png">Static figure (PNG)</a></figcaption></figure>
+  </div>
+
+  <!-- BONUS -->
+  <div class="act-block" id="gender">
+    <div class="act">BONUS REEL</div>
+    <h3>Gender on screen</h3>
+    <ul class="finding">
+      <li><b>Thirty years without change:</b> women hold 30–33% of cast credits and 16–21% of lead roles from the 1980s to the 2010s. The 2020s jump to 42% and 38% (2020–2024 only).</li>
+      <li class="no"><b>Less central, but only because they get fewer films.</b> Women sit lower in the network in the 2010s and 2020s (beyond shuffled gender), but compared with men who made the same number of films the gap disappears in every decade.</li>
+      <li><b>Less part of the closed club:</b> in the 2010s, 3.7% of women's ties repeat against 5.7% of men's, and women are less likely to still be working the next decade (21% vs. 27% in the 1980s, 41% vs. 43% by the 2010s).</li>
+      <li><b>One woman among men:</b> woman–woman ties are rarer than random casting would give (7% vs. 11% in the 1980s), so casts mix genders less than chance.</li>
+      <li><b>Plots talk about women less, and differently:</b> only about a fifth of plot pronouns are she/her; in male-led films it fell from 15% to 5%. Female-led plots are about family and relationships (<i>mother, daughter, sisters, husband</i>) and horror; male-led ones about jobs and missions (<i>agent, police, rescue, hero</i>), and their most typical word is <i>wife</i>.</li>
+    </ul>
+    <figure class="fig live"><div class="chart" data-chart="gender" data-fallback="assets/img/gender.png"><noscript><img src="assets/img/gender.png" alt="Gender on screen figure"></noscript></div>
+      <figcaption>Hover a decade for its numbers, switch the closed-club measure, hover a word for its counts. <a href="assets/img/gender.png">Static figure (PNG)</a></figcaption></figure>
+    <p class="caveat">Gender is IMDb's actor/actress label: binary, so it cannot represent non-binary performers, and it covers the cast only (IMDb has no gender for directors). Female-led films rate a little lower, but we did not control for genre, so we do not report that as a finding.</p>
   </div>
 </div></section>
 
-<section id="cutting"><div class="wrap">
-  <div class="label">THE CUTTING ROOM</div>
-  <h2>Backup ideas</h2>
+<section id="next"><div class="wrap">
+  <div class="label">THE SEQUEL</div>
+  <h2>What we would do next</h2>
   <div class="cutting">
-    <div class="card"><h3>Who you know</h3><p>Does a person's network position, bridging communities in particular, predict the ratings of their films?</p></div>
-    <div class="card"><h3>Gender on screen</h3><p>Are women less central in the network, and are their characters described differently in plot text?</p></div>
+    <div class="card"><h3>Writers and producers</h3><p>They arguably shape a story more than actors do. Adding them would test whether the franchise club extends behind the camera.</p></div>
+    <div class="card"><h3>Longer plot texts</h3><p>TMDB’s short plot summaries rarely read as the same story. Full Wikipedia plot sections would make the text half much sharper.</p></div>
+    <div class="card"><h3>The 2020s, later</h3><p>Once the decade is complete and its films have collected votes, check whether the drop in repeat collaboration is a real reopening.</p></div>
   </div>
 </div></section>
 
@@ -198,10 +245,10 @@
   <ul class="timeline">
     <li><div class="d">WED 4 NOV</div>Dataset locked, question drafted, repo and site set up.</li>
     <li><div class="d">WED 11 NOV</div>IMDb filtered, TMDB plots fetched, decade networks built.</li>
-    <li class="now"><div class="d">WED 18 NOV</div>Null models, communities, text similarity: core results.</li>
+    <li><div class="d">WED 18 NOV</div>Null models, communities, text similarity: core results.</li>
     <li><div class="d">WED 25 NOV</div>Three final figures; full paper draft in the PNAS template.</li>
-    <li><div class="d">FRI 27 NOV · 23:59</div>Hand in paper, slides and reflection on DTU Learn.</li>
-    <li><div class="d">WED 2 DEC</div>Premiere: 3 slides, 3 minutes, then questions.</li>
+    <li><div class="d">FRI 27 NOV · 23:59</div>Paper, slides and reflections handed in on DTU Learn.</li>
+    <li class="now"><div class="d">WED 2 DEC</div>Premiere: 3 slides, 3 minutes, then questions.</li>
   </ul>
 </div></section>
 
@@ -213,10 +260,11 @@
   <div class="name">Nour Marak</div><div class="id">s234700</div>
   <div class="role">&nbsp;</div>
   <div class="name">Marah Osama Marak</div><div class="id">s182946</div>
-  <p class="fine">Data: IMDb non-commercial datasets (personal &amp; non-commercial use) and TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  <p class="fine">Data: IMDb non-commercial datasets (personal &amp; non-commercial use) and TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.<br>Built with help from Claude (Anthropic) for code, figures and text; all choices, labels and numbers were checked by the authors.</p>
 </div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="assets/js/explorer.js"></script>
+<script src="assets/js/explorer.js?v=10"></script>
+<script src="assets/js/charts.js?v=10"></script>
 </body>
 </html>
