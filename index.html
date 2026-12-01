@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=8">
+<link rel="stylesheet" href="assets/css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
 </head>
 <body>
@@ -137,32 +137,19 @@
         <datalist id="ex-names"></datalist>
         <label><input type="checkbox" id="ex-repeat"> Only repeat ties</label>
       </div>
-      <div class="ex-body">
       <div class="ex-stage">
         <div class="ex-info"></div>
         <div class="ex-tip"></div>
         <noscript><img class="fallback" src="assets/img/network_maps.png" alt="1980s vs 2010s collaboration networks"></noscript>
       </div>
-      <aside class="ex-side">
-        <div class="k">COLOUR KEY</div>
-        <p class="lead">Each colour is a <b>community</b>: a group of people who mostly work with each other (Louvain). Named after the two genres most typical of its films, compared with the rest of the decade.</p>
-        <div class="ex-legend"></div>
-        <div class="k" style="margin-top:14px">LINES &amp; DOTS</div>
-        <ul class="ex-key">
-          <li><i class="ln gold"></i>made 2+ films together (repeat tie)</li>
-          <li><i class="ln"></i>made one film together</li>
-          <li><i class="dt"></i><i class="dt big"></i>bigger dot = more collaborators</li>
-          <li><i class="dt ring"></i>selected person</li>
-        </ul>
-      </aside>
-      </div>
-      <div class="ex-help">Largest connected group of each decade, laid out so each big community has its own area. Hover a person for their films, click for their card (films, who they worked with again, their career across decades) and collaborators (the selection carries over when you switch decade). Click a community in the map or the key for how closed it is. Scroll to zoom, drag to pan.</div>
+      <div class="ex-legend"></div>
+      <div class="ex-help">Largest connected group of each decade. Colour = Louvain community, named after its most-credited member; gold lines = pairs who made 2+ films together. Hover a person for their films, click to see their collaborators (the selection carries over when you switch decade), scroll to zoom, drag to pan.</div>
     </div>
 
-    <figure class="fig live"><div class="chart" data-chart="closure" data-fallback="assets/img/network_closure.png"><noscript><img src="assets/img/network_closure.png" alt="Act I figure"></noscript></div>
-      <figcaption>Hover a decade to compare it across all four panels. The faint vertical line in each panel is the gap between the observed network and random casting. <a href="assets/img/network_closure.png">Static figure (PNG)</a></figcaption></figure>
-    <figure class="fig live"><div class="chart" data-chart="dists" data-fallback="assets/img/clustering.png"><noscript><img src="assets/img/clustering.png" alt="Degree and tie-strength distributions"></noscript></div>
-      <figcaption>Left: collaborators per person. Right: in the 2000s and 2010s, pairs are about twice as likely to make a second film together. <a href="assets/img/clustering.png">Static figure (PNG)</a></figcaption></figure>
+    <figure class="fig"><img src="assets/img/network_closure.png" alt="Act I: clustering, repeat ties, modularity and who gets the work, per decade, against the null" loading="lazy">
+      <figcaption>Observed network (blue) against the bipartite-shuffle null (grey, mean ± 2 sd over 50 runs).</figcaption></figure>
+    <figure class="fig"><img src="assets/img/clustering.png" alt="Degree distribution and tie strength per decade" loading="lazy">
+      <figcaption>Left: collaborators per person. Right: in the 2000s and 2010s, pairs are about twice as likely to make a second film together.</figcaption></figure>
     <p class="caveat">The 2020s look more open on every measure, but they cover only 2020–2024: fewer years to work together again, and recent films have fewer votes. We do not read this as Hollywood reopening.</p>
   </div>
 
@@ -176,8 +163,8 @@
       <li><b>Films that share a person have more similar plots</b>, far beyond the shuffled-plots null (z = 7–12 in every decade).</li>
       <li class="no"><b>In the 2000s and 2010s that gap almost disappears</b> once pairs from the same franchise are left out: "the same people tell the same stories" there mostly means sequels.</li>
     </ul>
-    <figure class="fig live"><div class="chart" data-chart="plots" data-fallback="assets/img/plot_similarity.png"><noscript><img src="assets/img/plot_similarity.png" alt="Act II figure"></noscript></div>
-      <figcaption>Gold band and error bars: 95% bootstrap over films. Grey band: plots shuffled across films, mean ± 2 sd. Switch to "Leave out same-franchise pairs" to see how much of the gap is sequels. <a href="assets/img/plot_similarity.png">Static figure (PNG)</a></figcaption></figure>
+    <figure class="fig"><img src="assets/img/plot_similarity.png" alt="Act II: plot similarity per decade, and the similarity gap for films sharing people" loading="lazy">
+      <figcaption>Error bars: 95% bootstrap over films. Shaded: plots shuffled across films, mean ± 2 sd.</figcaption></figure>
     <p class="caveat">Still to come: sentence-embedding version as a second method, similarity and top words per community, and a hand-labelled sample of film pairs.</p>
   </div>
 
@@ -191,24 +178,8 @@
       <li><b>Franchise films rate about 0.2 points lower</b> than other films with the same number of votes (p &lt; 0.001).</li>
       <li class="no"><b>Directors who broker between groups do not make better-rated films:</b> among directors with 2+ films in a decade, betweenness vs. rating ρ = 0.04 (p = 0.51).</li>
     </ul>
-    <figure class="fig live"><div class="chart" data-chart="ratings" data-fallback="assets/img/ratings.png"><noscript><img src="assets/img/ratings.png" alt="Act III figure"></noscript></div>
-      <figcaption>Left: mean rating with 95% bootstrap CI. Middle: model coefficients with 95% CI; grey = ratings shuffled within decade, ± 2 sd (1000 runs). Right: one dot per director, size = number of films. <a href="assets/img/ratings.png">Static figure (PNG)</a></figcaption></figure>
-  </div>
-
-  <!-- BONUS -->
-  <div class="act-block" id="gender">
-    <div class="act">BONUS REEL</div>
-    <h3>Gender on screen</h3>
-    <ul class="finding">
-      <li><b>Thirty years without change:</b> women hold 30–33% of cast credits and 16–21% of lead roles from the 1980s to the 2010s. The 2020s jump to 42% and 38% (2020–2024 only).</li>
-      <li class="no"><b>Less central, but only because they get fewer films.</b> Women sit lower in the network in the 2010s and 2020s (beyond shuffled gender), but compared with men who made the same number of films the gap disappears in every decade.</li>
-      <li><b>Less part of the closed club:</b> in the 2010s, 3.7% of women's ties repeat against 5.7% of men's, and women are less likely to still be working the next decade (21% vs. 27% in the 1980s, 41% vs. 43% by the 2010s).</li>
-      <li><b>One woman among men:</b> woman–woman ties are rarer than random casting would give (7% vs. 11% in the 1980s), so casts mix genders less than chance.</li>
-      <li><b>Plots talk about women less, and differently:</b> only about a fifth of plot pronouns are she/her; in male-led films it fell from 15% to 5%. Female-led plots are about family and relationships (<i>mother, daughter, sisters, husband</i>) and horror; male-led ones about jobs and missions (<i>agent, police, rescue, hero</i>), and their most typical word is <i>wife</i>.</li>
-    </ul>
-    <figure class="fig live"><div class="chart" data-chart="gender" data-fallback="assets/img/gender.png"><noscript><img src="assets/img/gender.png" alt="Gender on screen figure"></noscript></div>
-      <figcaption>Hover a decade for its numbers, switch the closed-club measure, hover a word for its counts. <a href="assets/img/gender.png">Static figure (PNG)</a></figcaption></figure>
-    <p class="caveat">Gender is IMDb's actor/actress label: binary, so it cannot represent non-binary performers, and it covers the cast only (IMDb has no gender for directors). Female-led films rate a little lower, but we did not control for genre, so we do not report that as a finding.</p>
+    <figure class="fig"><img src="assets/img/ratings.png" alt="Act III: ratings by film type, model coefficients, and director betweenness vs ratings" loading="lazy">
+      <figcaption>Middle: coefficients with 95% CI; shaded = ratings shuffled within decade, ± 2 sd (1000 runs).</figcaption></figure>
   </div>
 </div></section>
 
@@ -217,6 +188,7 @@
   <h2>Backup ideas</h2>
   <div class="cutting">
     <div class="card"><h3>Who you know</h3><p>Does a person's network position, bridging communities in particular, predict the ratings of their films?</p></div>
+    <div class="card"><h3>Gender on screen</h3><p>Are women less central in the network, and are their characters described differently in plot text?</p></div>
   </div>
 </div></section>
 
@@ -245,7 +217,6 @@
 </div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="assets/js/explorer.js?v=8"></script>
-<script src="assets/js/charts.js?v=8"></script>
+<script src="assets/js/explorer.js"></script>
 </body>
 </html>
